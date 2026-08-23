@@ -1081,12 +1081,20 @@ Cal("ui", {
 </script>
 
 <script>
-  // Theme toggle — instant, no transitions
+  // Theme toggle — instant, no transitions.
+  // localStorage can throw (private mode, sandboxed iframes, storage disabled).
+  // Guard it so a storage failure cannot abort this script before the contact
+  // form handlers bind — otherwise "Start a project" silently does nothing.
+  const themeStore = {
+    get() { try { return localStorage.getItem('ffforma-theme'); } catch (_) { return null; } },
+    set(v) { try { localStorage.setItem('ffforma-theme', v); } catch (_) {} }
+  };
+
   const toggle = document.getElementById('themeToggle');
   const html = document.documentElement;
 
   // Check saved preference or system preference
-  const saved = localStorage.getItem('ffforma-theme');
+  const saved = themeStore.get();
   if (saved) {
     html.setAttribute('data-theme', saved);
   } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -1097,12 +1105,12 @@ Cal("ui", {
     const current = html.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('ffforma-theme', next);
+    themeStore.set(next);
   });
 
   // Listen for system theme changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('ffforma-theme')) {
+    if (!themeStore.get()) {
       html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
     }
   });
