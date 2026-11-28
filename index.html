@@ -139,8 +139,7 @@
       overflow: hidden;
     }
 
-    .reel img,
-    .reel video {
+    .reel img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -151,6 +150,42 @@
     }
 
     .reel .is-on { opacity: 1; }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 20px;
+      row-gap: 64px;
+      padding: 96px 28px 72px;
+      align-items: start;
+    }
+
+    .tile { margin: 0; }
+
+    .tile img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--r, 3 / 2);
+      object-fit: cover;
+    }
+
+    .tile figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .t1 { grid-column: 1 / span 7; grid-row: 1; --r: 16 / 9; }
+    .t2 { grid-column: 9 / span 4; grid-row: 1; margin-top: 96px; --r: 16 / 9; }
+    .t3 { grid-column: 1 / span 5; grid-row: 2; --r: 16 / 9; }
+    .t4 { grid-column: 8 / span 4; grid-row: 2; margin-top: 52px; --r: 16 / 9; }
+    .t5 { grid-column: 2 / span 4; grid-row: 3; --r: 1 / 1; }
+    .t6 { grid-column: 7 / span 5; grid-row: 3; margin-top: 80px; --r: 16 / 10; }
+    .t7 { grid-column: 1 / span 6; grid-row: 4; --r: 16 / 9; }
+    .t8 { grid-column: 8 / span 5; grid-row: 4; margin-top: 72px; --r: 16 / 9; }
+    .t9 { grid-column: 2 / span 4; grid-row: 5; --r: 8 / 5; }
+    .t10 { grid-column: 7 / span 5; grid-row: 5; margin-top: 44px; --r: 16 / 9; }
 
     .colophon {
       padding-left: 28px;
@@ -297,6 +332,19 @@
         margin-left: -16px;
         margin-right: -16px;
       }
+      .mosaic {
+        grid-template-columns: 1fr;
+        row-gap: 36px;
+        padding: 56px 16px 40px;
+      }
+      .tile {
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+        margin-top: 0 !important;
+        width: 88%;
+      }
+      .tile:nth-of-type(even) { margin-left: auto; width: 76%; }
+      .tile:nth-of-type(3n) { width: 100%; }
       .colophon { padding-left: 16px; padding-right: 16px; flex-direction: column; align-items: flex-start; }
     }
 
@@ -340,9 +388,52 @@
         <img src="media/07.png" alt="Magista study">
         <img src="media/08.png" alt="FFForma identity on a display">
         <img src="media/09.png" alt="A tree lit by colored beams">
-        <video src="media/reel.mp4" muted playsinline preload="auto" aria-label="FFForma film"></video>
       </div>
     </div>
+  </section>
+
+  <section class="mosaic" aria-labelledby="work-title">
+    <h2 id="work-title" class="vh">Selected work</h2>
+    <figure class="tile t1">
+      <img src="media/07.png" alt="Magista study">
+      <figcaption>Magista</figcaption>
+    </figure>
+    <figure class="tile t2">
+      <img src="media/04.png" alt="Pace interface">
+      <figcaption>Pace</figcaption>
+    </figure>
+    <figure class="tile t3">
+      <img src="Imagens/combustion1.png" alt="Combustion Studio publication">
+      <figcaption>Combustion</figcaption>
+    </figure>
+    <figure class="tile t4">
+      <img src="FFForma-site2/img/foracle-6.jpg" alt="Foracle identity">
+      <figcaption>Foracle</figcaption>
+    </figure>
+    <figure class="tile t5">
+      <img src="media/01.jpg" alt="A color field projected into a night landscape">
+      <figcaption>Field</figcaption>
+    </figure>
+    <figure class="tile t6">
+      <img src="media/08.png" alt="FFForma identity on a display">
+      <figcaption>FFForma</figcaption>
+    </figure>
+    <figure class="tile t7">
+      <img src="media/06.png" alt="Pace wordmark over a runner">
+      <figcaption>Pace</figcaption>
+    </figure>
+    <figure class="tile t8">
+      <img src="media/09.png" alt="A tree lit by colored beams">
+      <figcaption>Study</figcaption>
+    </figure>
+    <figure class="tile t9">
+      <img src="media/02.jpg" alt="A red field projected onto rock">
+      <figcaption>Field</figcaption>
+    </figure>
+    <figure class="tile t10">
+      <img src="media/03.png" alt="Abstract color study">
+      <figcaption>Study</figcaption>
+    </figure>
   </section>
 
   <footer class="colophon">
@@ -465,28 +556,9 @@
 
       function show(next) {
         window.clearTimeout(timer);
-        slides.forEach((slide, i) => {
-          const on = i === next;
-          slide.classList.toggle('is-on', on);
-          if (slide.tagName !== 'VIDEO') return;
-          if (!on) {
-            slide.pause();
-            return;
-          }
-          slide.currentTime = 0;
-          const play = slide.play();
-          if (play && typeof play.catch === 'function') play.catch(() => {});
-        });
+        slides.forEach((slide, i) => slide.classList.toggle('is-on', i === next));
         index = next;
-        const slide = slides[index];
-        if (slide.tagName === 'VIDEO') {
-          const ms = Number.isFinite(slide.duration) && slide.duration > 0
-            ? slide.duration * 1000
-            : 31040;
-          timer = window.setTimeout(() => show((index + 1) % slides.length), ms);
-        } else {
-          timer = window.setTimeout(() => show((index + 1) % slides.length), HOLD_MS);
-        }
+        timer = window.setTimeout(() => show((index + 1) % slides.length), HOLD_MS);
       }
 
       show(0);
