@@ -130,78 +130,42 @@
       margin-top: auto;
       margin-left: -28px;
       margin-right: -28px;
-      height: min(58vh, 640px);
       background: var(--film);
-      display: grid;
-      place-items: center;
-      animation: fade 1.15s ease-out 1.05s both;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .film-frame {
+    .reel {
       position: relative;
-      width: min(980px, 78%);
-      height: 86%;
+      width: min(100%, calc(min(58vh, 640px) * 16 / 9));
+      max-height: min(58vh, 640px);
+      aspect-ratio: 16 / 9;
       background: #0c0c0c;
+      overflow: hidden;
     }
 
-    .film-frame img {
+    .reel img,
+    .reel video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #0c0c0c;
       opacity: 0;
-      transition: opacity 1.1s ease;
     }
 
-    .film-frame img.is-on { opacity: 1; }
+    .reel .is-on { opacity: 1; }
 
-    .work, .studio, .colophon {
+    .studio, .colophon {
       padding-left: 28px;
       padding-right: 28px;
     }
 
-    .work { padding-top: 96px; }
-
-    .piece { margin: 0 0 108px; }
-
-    .piece-label {
-      display: flex;
-      align-items: baseline;
-      gap: 28px;
-      margin: 0 0 14px;
-      font-size: 13px;
-      line-height: 18px;
-      letter-spacing: -0.01em;
-    }
-
-    .piece-count { margin-left: auto; }
-
-    .piece-label span:first-child,
-    .piece-meta,
-    .piece-count { color: var(--muted); }
-
-    .piece-frame {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: #111;
-      cursor: pointer;
-      aspect-ratio: 16 / 9;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .piece-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     .studio {
       max-width: 640px;
-      padding-top: 12px;
+      padding-top: 72px;
       padding-bottom: 88px;
     }
 
@@ -358,22 +322,16 @@
         margin-top: 28px;
         margin-left: -16px;
         margin-right: -16px;
-        height: 52vh;
       }
-      .film-frame { width: 100%; height: 100%; }
-      .work, .studio, .colophon { padding-left: 16px; padding-right: 16px; }
-      .work { padding-top: 56px; }
-      .piece { margin-bottom: 64px; }
-      .piece-label { gap: 16px; }
-      .piece-meta { display: none; }
-      .studio { padding-bottom: 56px; }
+      .reel { width: 100%; max-height: none; }
+      .studio, .colophon { padding-left: 16px; padding-right: 16px; }
+      .studio { padding-top: 48px; padding-bottom: 56px; }
       .colophon { flex-direction: column; align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .mark a, .lede, .nav, .film { animation: none; }
-      .film-frame img { transition: none; }
+      .mark a, .lede, .nav { animation: none; }
     }
   </style>
 </head>
@@ -391,74 +349,26 @@
         The work is below, or <button type="button" class="dot" id="openFormBtn">start a project</button>.
       </p>
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Work</a>
+        <a href="#reel">Work</a>
         <a href="#studio">Studio</a>
         <a href="experiments.html">Experiments</a>
       </nav>
     </header>
 
-    <div class="film" aria-label="Selected stills">
-      <div class="film-frame" id="filmFrame">
-        <img class="is-on" src="Imagens/FFForma1.png" alt="FFForma identity on a display">
-        <img src="Imagens/combustion1.png" alt="Hands holding a Combustion Studio publication">
-        <img src="FFForma-site2/img/ff-60.jpg" alt="FFForma studio still">
+    <div class="film">
+      <div class="reel" id="reel" aria-label="Selected work">
+        <img class="is-on" src="media/01.jpg" alt="A color field projected into a night landscape">
+        <img src="media/02.jpg" alt="A red field projected onto rock">
+        <img src="media/03.png" alt="Abstract color study">
+        <img src="media/04.png" alt="Pace interface">
+        <img src="media/05.png" alt="Pace mark in a browser">
+        <img src="media/06.png" alt="Pace wordmark over a runner">
+        <video src="media/reel.mp4" muted playsinline preload="auto" aria-label="FFForma film"></video>
       </div>
     </div>
   </section>
 
   <main>
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="vh">Selected work</h2>
-
-      <article class="piece" data-frames='["Imagens/combustion1.png","Imagens/combustion6.png","Imagens/combustion9.png"]'>
-        <div class="piece-label">
-          <span>01</span>
-          <span>Combustion</span>
-          <span class="piece-meta">Identity, print</span>
-          <span class="piece-count">1 / 3</span>
-        </div>
-        <button class="piece-frame" type="button" aria-label="Next Combustion still">
-          <img src="Imagens/combustion1.png" alt="Hands holding a Combustion Studio publication">
-        </button>
-      </article>
-
-      <article class="piece" data-frames='["FFForma-site2/img/pace-13.jpg","FFForma-site2/img/pace-5.jpg","FFForma-site2/img/pace-8.jpg"]'>
-        <div class="piece-label">
-          <span>02</span>
-          <span>Pace</span>
-          <span class="piece-meta">Brand</span>
-          <span class="piece-count">1 / 3</span>
-        </div>
-        <button class="piece-frame" type="button" aria-label="Next Pace still">
-          <img src="FFForma-site2/img/pace-13.jpg" alt="Pace brand still">
-        </button>
-      </article>
-
-      <article class="piece" data-frames='["FFForma-site2/img/foracle-6.jpg","FFForma-site2/img/foracle-3.jpg","FFForma-site2/img/foracle-0.jpg"]'>
-        <div class="piece-label">
-          <span>03</span>
-          <span>Foracle</span>
-          <span class="piece-meta">Identity</span>
-          <span class="piece-count">1 / 3</span>
-        </div>
-        <button class="piece-frame" type="button" aria-label="Next Foracle still">
-          <img src="FFForma-site2/img/foracle-6.jpg" alt="Foracle identity still">
-        </button>
-      </article>
-
-      <article class="piece" data-frames='["Imagens/FFForma5.png","Imagens/FFForma7.png","Imagens/FFForma11.png"]'>
-        <div class="piece-label">
-          <span>04</span>
-          <span>FFForma</span>
-          <span class="piece-meta">Studio identity</span>
-          <span class="piece-count">1 / 3</span>
-        </div>
-        <button class="piece-frame" type="button" aria-label="Next FFForma still">
-          <img src="Imagens/FFForma5.png" alt="FFForma identity still">
-        </button>
-      </article>
-    </section>
-
     <section class="studio" id="studio" aria-labelledby="studio-title">
       <div>
         <h2 id="studio-title" class="vh">Studio</h2>
@@ -580,31 +490,41 @@
   </script>
 
   <script>
-    const film = document.getElementById('filmFrame');
-    const filmImgs = film ? [...film.querySelectorAll('img')] : [];
-    const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (filmImgs.length > 1 && motionOk) {
-      let frame = 0;
-      setInterval(() => {
-        filmImgs[frame].classList.remove('is-on');
-        frame = (frame + 1) % filmImgs.length;
-        filmImgs[frame].classList.add('is-on');
-      }, 5600);
-    }
+    const reel = document.getElementById('reel');
+    const slides = reel ? [...reel.children] : [];
+    const HOLD_MS = 400;
+    if (slides.length > 1) {
+      let index = 0;
+      let timer = 0;
 
-    document.querySelectorAll('.piece').forEach((piece) => {
-      const frames = JSON.parse(piece.dataset.frames || '[]');
-      const img = piece.querySelector('img');
-      const count = piece.querySelector('.piece-count');
-      const button = piece.querySelector('.piece-frame');
-      if (!frames.length || !img || !button) return;
-      let i = 0;
-      button.addEventListener('click', () => {
-        i = (i + 1) % frames.length;
-        img.src = frames[i];
-        if (count) count.textContent = (i + 1) + ' / ' + frames.length;
-      });
-    });
+      function show(next) {
+        window.clearTimeout(timer);
+        slides.forEach((slide, i) => {
+          const on = i === next;
+          slide.classList.toggle('is-on', on);
+          if (slide.tagName !== 'VIDEO') return;
+          if (!on) {
+            slide.pause();
+            return;
+          }
+          slide.currentTime = 0;
+          const play = slide.play();
+          if (play && typeof play.catch === 'function') play.catch(() => {});
+        });
+        index = next;
+        const slide = slides[index];
+        if (slide.tagName === 'VIDEO') {
+          const ms = Number.isFinite(slide.duration) && slide.duration > 0
+            ? slide.duration * 1000
+            : 31040;
+          timer = window.setTimeout(() => show((index + 1) % slides.length), ms);
+        } else {
+          timer = window.setTimeout(() => show((index + 1) % slides.length), HOLD_MS);
+        }
+      }
+
+      show(0);
+    }
 
     const formModal = document.getElementById('formModal');
     const openFormBtn = document.getElementById('openFormBtn');
