@@ -111,21 +111,6 @@
 
     .clients { margin: 22px 0 0; }
 
-    .nav {
-      justify-self: end;
-      display: flex;
-      gap: 1.15rem;
-      margin: 0;
-      padding: 0;
-      animation: fade 0.9s ease-out 0.75s both;
-    }
-
-    .nav a {
-      text-decoration: none;
-    }
-
-    .nav a:hover { opacity: 0.45; }
-
     .dot {
       font: inherit;
       color: inherit;
@@ -307,7 +292,6 @@
     @media (max-width: 800px) {
       .opening { padding: 16px 16px 0; }
       .top { grid-template-columns: 1fr; row-gap: 16px; }
-      .nav { justify-self: start; flex-wrap: wrap; }
       .film {
         margin-top: 96px;
         margin-left: -16px;
@@ -318,7 +302,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .mark a, .lede, .studio, .nav { animation: none; }
+      .mark a, .lede, .studio { animation: none; }
     }
   </style>
 </head>
@@ -343,11 +327,6 @@
           <p class="clients">Past clients include Rise, Landscape, Porsche, Oakley, Red Bull, Azeite Star, and Globosat.</p>
         </div>
       </div>
-      <nav class="nav" aria-label="Primary">
-        <a href="#reel">Work</a>
-        <a href="#studio">Studio</a>
-        <a href="experiments.html">Experiments</a>
-      </nav>
     </header>
 
     <div class="film">
