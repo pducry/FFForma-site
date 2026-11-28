@@ -7,9 +7,7 @@
   <meta name="description" content="FFForma is a design studio born from AI. We shape brands, websites, and digital products.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.0/index.css">
   <style>
     :root {
       --ink: #161616;
@@ -17,7 +15,7 @@
       --line: rgba(22, 22, 22, 0.16);
       --paper: #ffffff;
       --film: #141414;
-      --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font: "Geist Sans", "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -29,9 +27,9 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 400;
-      line-height: 20px;
+      line-height: 18px;
       letter-spacing: -0.012em;
       -webkit-font-smoothing: antialiased;
     }
@@ -79,7 +77,7 @@
       margin: 0;
       font-size: inherit;
       font-weight: 400;
-      line-height: 20px;
+      line-height: 18px;
     }
 
     .mark a {
@@ -202,37 +200,16 @@
     }
 
     .studio {
-      display: grid;
-      grid-template-columns: minmax(240px, 360px) minmax(240px, 420px);
-      gap: 48px 80px;
+      max-width: 640px;
       padding-top: 12px;
       padding-bottom: 88px;
-      align-items: start;
     }
 
-    .studio p { margin: 0 0 14px; max-width: 340px; }
+    .studio p { margin: 0 0 14px; max-width: 360px; }
 
     .studio .quiet { color: var(--muted); }
 
-    .offer {
-      margin: 0;
-      padding: 0;
-    }
-
-    .offer div {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 7px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .offer div:last-child { border-bottom: 1px solid var(--line); }
-
-    .offer dd { margin: 0; color: var(--muted); }
-
     .clients {
-      grid-column: 1 / -1;
       margin: 28px 0 0;
       max-width: 640px;
       color: var(--muted);
@@ -291,7 +268,7 @@
       line-height: 1;
     }
 
-    .modal-title { margin: 0 36px 6px 0; font-size: 16px; font-weight: 400; }
+    .modal-title { margin: 0 36px 6px 0; font-size: 14px; font-weight: 400; }
     .modal-subtitle { margin: 0 0 22px; color: var(--muted); }
 
     .form-group { margin-bottom: 16px; }
@@ -389,7 +366,7 @@
       .piece { margin-bottom: 64px; }
       .piece-label { gap: 16px; }
       .piece-meta { display: none; }
-      .studio { grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px; }
+      .studio { padding-bottom: 56px; }
       .colophon { flex-direction: column; align-items: flex-start; }
     }
 
@@ -488,12 +465,6 @@
         <p>FFForma is fluent in AI because the studio was born from it. We use it as a material, not a shortcut.</p>
         <p class="quiet">Brand identity, websites, interfaces, and the systems that hold them together.</p>
       </div>
-      <dl class="offer">
-        <div><dt>Brand identity</dt><dd>from $4.000,00</dd></div>
-        <div><dt>Web design &amp; dev</dt><dd>from $5.000,00</dd></div>
-        <div><dt>Brand + web</dt><dd>from $9.000,00</dd></div>
-        <div><dt>Design partner</dt><dd>from $5.500,00/m</dd></div>
-      </dl>
       <p class="clients">Past clients include Rise, Landscape, Porsche, Oakley, Red Bull, Azeite Star, and Globosat.</p>
     </section>
   </main>
