@@ -60,7 +60,6 @@
     }
 
     .opening {
-      min-height: 100svh;
       display: flex;
       flex-direction: column;
       padding: 18px 28px 0;
@@ -127,19 +126,15 @@
     .dot:hover { text-decoration-style: solid; }
 
     .film {
-      margin-top: auto;
+      margin-top: clamp(280px, 42vh, 520px);
       margin-left: -28px;
       margin-right: -28px;
       background: var(--film);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .reel {
       position: relative;
-      width: min(100%, calc(min(58vh, 640px) * 16 / 9));
-      max-height: min(58vh, 640px);
+      width: 100%;
       aspect-ratio: 16 / 9;
       background: #0c0c0c;
       overflow: hidden;
@@ -151,7 +146,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       background: #0c0c0c;
       opacity: 0;
     }
@@ -315,15 +310,14 @@
     }
 
     @media (max-width: 800px) {
-      .opening { min-height: auto; padding: 16px 16px 0; }
+      .opening { padding: 16px 16px 0; }
       .top { grid-template-columns: 1fr; row-gap: 16px; }
       .nav { justify-self: start; flex-wrap: wrap; }
       .film {
-        margin-top: 28px;
+        margin-top: 120px;
         margin-left: -16px;
         margin-right: -16px;
       }
-      .reel { width: 100%; max-height: none; }
       .studio, .colophon { padding-left: 16px; padding-right: 16px; }
       .studio { padding-top: 48px; padding-bottom: 56px; }
       .colophon { flex-direction: column; align-items: flex-start; }
