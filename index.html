@@ -97,6 +97,20 @@
       animation: fade 0.9s ease-out 0.45s both;
     }
 
+    .studio {
+      max-width: 360px;
+      margin-top: 22px;
+      padding: 0;
+      animation: fade 0.9s ease-out 0.7s both;
+    }
+
+    .studio p { margin: 0 0 14px; }
+
+    .studio .quiet,
+    .clients { color: var(--muted); }
+
+    .clients { margin: 22px 0 0; }
+
     .nav {
       justify-self: end;
       display: flex;
@@ -126,7 +140,7 @@
     .dot:hover { text-decoration-style: solid; }
 
     .film {
-      margin-top: clamp(280px, 42vh, 520px);
+      margin-top: clamp(520px, 70vh, 920px);
       margin-left: -28px;
       margin-right: -28px;
       background: var(--film);
@@ -153,28 +167,9 @@
 
     .reel .is-on { opacity: 1; }
 
-    .studio, .colophon {
+    .colophon {
       padding-left: 28px;
       padding-right: 28px;
-    }
-
-    .studio {
-      max-width: 640px;
-      padding-top: 72px;
-      padding-bottom: 88px;
-    }
-
-    .studio p { margin: 0 0 14px; max-width: 360px; }
-
-    .studio .quiet { color: var(--muted); }
-
-    .clients {
-      margin: 28px 0 0;
-      max-width: 640px;
-      color: var(--muted);
-    }
-
-    .colophon {
       display: flex;
       justify-content: space-between;
       gap: 24px;
@@ -314,18 +309,16 @@
       .top { grid-template-columns: 1fr; row-gap: 16px; }
       .nav { justify-self: start; flex-wrap: wrap; }
       .film {
-        margin-top: 120px;
+        margin-top: 240px;
         margin-left: -16px;
         margin-right: -16px;
       }
-      .studio, .colophon { padding-left: 16px; padding-right: 16px; }
-      .studio { padding-top: 48px; padding-bottom: 56px; }
-      .colophon { flex-direction: column; align-items: flex-start; }
+      .colophon { padding-left: 16px; padding-right: 16px; flex-direction: column; align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .mark a, .lede, .nav { animation: none; }
+      .mark a, .lede, .studio, .nav { animation: none; }
     }
   </style>
 </head>
@@ -337,11 +330,19 @@
           <img src="assets/logo-dark.png" alt="FFForma">
         </a>
       </h1>
-      <p class="lede">
-        A design studio born from AI.<br>
-        We shape brands, sites, and products.<br>
-        The work is below, or <button type="button" class="dot" id="openFormBtn">start a project</button>.
-      </p>
+      <div class="column" id="studio">
+        <p class="lede">
+          A design studio born from AI.<br>
+          We shape brands, sites, and products.<br>
+          The work is below, or <button type="button" class="dot" id="openFormBtn">start a project</button>.
+        </p>
+        <div class="studio">
+          <h2 id="studio-title" class="vh">Studio</h2>
+          <p>FFForma is fluent in AI because the studio was born from it. We use it as a material, not a shortcut.</p>
+          <p class="quiet">Brand identity, websites, interfaces, and the systems that hold them together.</p>
+          <p class="clients">Past clients include Rise, Landscape, Porsche, Oakley, Red Bull, Azeite Star, and Globosat.</p>
+        </div>
+      </div>
       <nav class="nav" aria-label="Primary">
         <a href="#reel">Work</a>
         <a href="#studio">Studio</a>
@@ -364,17 +365,6 @@
       </div>
     </div>
   </section>
-
-  <main>
-    <section class="studio" id="studio" aria-labelledby="studio-title">
-      <div>
-        <h2 id="studio-title" class="vh">Studio</h2>
-        <p>FFForma is fluent in AI because the studio was born from it. We use it as a material, not a shortcut.</p>
-        <p class="quiet">Brand identity, websites, interfaces, and the systems that hold them together.</p>
-      </div>
-      <p class="clients">Past clients include Rise, Landscape, Porsche, Oakley, Red Bull, Azeite Star, and Globosat.</p>
-    </section>
-  </main>
 
   <footer class="colophon">
     <nav aria-label="Contact">
