@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FFForma — Design Studio</title>
-  <meta name="description" content="FFForma is a project by designer Pedro Julien. Creative principles, explored through technology.">
+  <meta name="description" content="FFForma é um projeto paralelo de Pedro Julien. Criatividade, powered by AI.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.0/index.css">
@@ -230,27 +230,10 @@
       outline: none;
     }
 
-    .form-textarea { min-height: 72px; resize: vertical; }
+    .form-textarea { min-height: 120px; resize: vertical; }
 
     .form-input:focus,
     .form-textarea:focus { border-bottom-color: var(--ink); }
-
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-
-    .chip {
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      color: var(--muted);
-      text-decoration: underline dotted;
-      text-underline-offset: 3px;
-    }
-
-    .chip:hover, .chip.selected {
-      color: var(--ink);
-      text-decoration-style: solid;
-    }
 
     .form-submit {
       margin-top: 8px;
@@ -315,14 +298,14 @@
       </h1>
       <div class="column" id="studio">
         <p class="lede">
-          A project by Pedro Julien.<br>
-          Creative principles, through technology.<br>
-          The work is below, or <button type="button" class="dot" id="openFormBtn">start a project</button>.
+          Um projeto paralelo de Pedro Julien.<br>
+          Criatividade, powered by AI.<br>
+          O trabalho está abaixo, ou <button type="button" class="dot" id="openFormBtn">entre em contato</button>.
         </p>
         <div class="studio">
           <h2 id="studio-title" class="vh">Studio</h2>
-          <p>Complex briefs become simple creative solutions.</p>
-          <p class="quiet">Visual and craft are the superpower.</p>
+          <p>Um espaço aberto para explorar ideias com tecnologia.</p>
+          <p class="quiet">Se quiser conversar, é só escrever.</p>
         </div>
       </div>
     </header>
@@ -344,7 +327,7 @@
 
   <footer class="colophon">
     <nav aria-label="Contact">
-      <button type="button" class="dot" id="openFormFooter">Start a project</button>
+      <button type="button" class="dot" id="openFormFooter">Entre em contato</button>
       <button type="button" class="dot" data-cal-link="pedro-julien" data-cal-config='{"layout":"month_view"}'>Book a call</button>
       <a href="classic/index.html">Previous site</a>
     </nav>
@@ -357,59 +340,26 @@
 
       <form id="projectForm" action="https://formsubmit.co/ajax/pducry@gmail.com" method="POST">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_subject" value="New project inquiry — FFForma">
+        <input type="hidden" name="_subject" value="Mensagem — FFForma">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="#">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-        <div class="modal-title" id="formTitle">Let's give your idea a form.</div>
-        <div class="modal-subtitle">Tell us what you're building. We reply within 24 hours.</div>
+        <div class="modal-title" id="formTitle">Entre em contato</div>
+        <div class="modal-subtitle">Pedro Julien<br>pducry@gmail.com</div>
 
         <div class="form-group">
-          <label class="form-label" for="fieldName">Name</label>
-          <input class="form-input" id="fieldName" type="text" name="name" autocomplete="name" required>
+          <label class="form-label" for="fieldMessage">Mensagem</label>
+          <textarea class="form-textarea" id="fieldMessage" name="message" required></textarea>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="fieldEmail">Email</label>
-          <input class="form-input" id="fieldEmail" type="email" name="email" autocomplete="email" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="fieldMessage">Project</label>
-          <textarea class="form-textarea" id="fieldMessage" name="message"></textarea>
-        </div>
-
-        <div class="form-group">
-          <span class="form-label">Type of work</span>
-          <div class="chip-group" data-field="type">
-            <button type="button" class="chip" data-value="Branding">Branding</button>
-            <button type="button" class="chip" data-value="Web Design">Web Design</button>
-            <button type="button" class="chip" data-value="Framer Dev">Framer Dev</button>
-            <button type="button" class="chip" data-value="App Design">App Design</button>
-          </div>
-          <input type="hidden" name="type_of_work" id="typeOfWork">
-        </div>
-
-        <div class="form-group">
-          <span class="form-label">Budget</span>
-          <div class="chip-group" data-field="budget">
-            <button type="button" class="chip" data-value="<$4K">&lt;$4K</button>
-            <button type="button" class="chip" data-value="$4K - $10K">$4K – $10K</button>
-            <button type="button" class="chip" data-value="$10K - $20K">$10K – $20K</button>
-            <button type="button" class="chip" data-value="$20K+">$20K+</button>
-          </div>
-          <input type="hidden" name="budget" id="budgetField">
-        </div>
-
-        <button type="submit" class="form-submit">Send message</button>
+        <button type="submit" class="form-submit">Enviar</button>
         <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
-        <div class="form-footer">Terms of Service | Privacy Policy</div>
       </form>
 
       <div class="form-success" id="formSuccess">
-        <p class="form-success-title">Message sent.</p>
-        <p class="form-success-text">We'll get back to you within 24 hours.</p>
+        <p class="form-success-title">Mensagem enviada.</p>
+        <p class="form-success-text">Ela chega direto para Pedro.</p>
       </div>
     </div>
   </div>
@@ -476,11 +426,11 @@
     const closeFormBtn = document.getElementById('closeFormBtn');
     const projectForm = document.getElementById('projectForm');
     const formSuccess = document.getElementById('formSuccess');
-    const nameField = document.getElementById('fieldName');
+    const messageField = document.getElementById('fieldMessage');
 
     function openForm() {
       formModal.classList.add('is-open');
-      if (nameField) nameField.focus();
+      if (messageField) messageField.focus();
     }
 
     function closeForm() {
@@ -497,29 +447,9 @@
       if (e.key === 'Escape') closeForm();
     });
 
-    document.querySelectorAll('.chip-group').forEach(group => {
-      const field = group.dataset.field;
-      const hidden = field === 'type'
-        ? document.getElementById('typeOfWork')
-        : document.getElementById('budgetField');
-
-      group.querySelectorAll('.chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          const wasSelected = chip.classList.contains('selected');
-          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-          if (!wasSelected) {
-            chip.classList.add('selected');
-            hidden.value = chip.dataset.value;
-          } else {
-            hidden.value = '';
-          }
-        });
-      });
-    });
-
     const formError = document.getElementById('formError');
     const submitBtn = projectForm.querySelector('.form-submit');
-    const GENERIC_FORM_ERROR = 'Something went wrong. Please try again or book a call.';
+    const GENERIC_FORM_ERROR = 'Algo deu errado. Tente de novo.';
 
   function isFormSubmitSuccess(res, result) {
     if (!res || !res.ok || !result) return false;
@@ -540,9 +470,6 @@
       projectForm.style.display = '';
       formSuccess.classList.remove('is-visible');
       projectForm.reset();
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-      document.getElementById('typeOfWork').value = '';
-      document.getElementById('budgetField').value = '';
       clearFormError();
       submitBtn.disabled = false;
     }
