@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FFForma — Design Studio</title>
-  <meta name="description" content="FFForma é um projeto paralelo de Pedro Julien. Criatividade, powered by AI.">
+  <meta name="description" content="FFForma is a creative side of Pedro Julien. Powered by collaboration between human and machine.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.0/index.css">
@@ -298,14 +298,13 @@
       </h1>
       <div class="column" id="studio">
         <p class="lede">
-          Um projeto paralelo de Pedro Julien.<br>
-          Criatividade, powered by AI.<br>
-          O trabalho está abaixo, ou <button type="button" class="dot" id="openFormBtn">entre em contato</button>.
+          FFForma is a creative side of Pedro Julien.<br>
+          A Creative Director, with more than 20 years of professional experience.<br>
+          Reaching new horizons taking complex briefings in creative solutions.
         </p>
         <div class="studio">
           <h2 id="studio-title" class="vh">Studio</h2>
-          <p>Um espaço aberto para explorar ideias com tecnologia.</p>
-          <p class="quiet">Se quiser conversar, é só escrever.</p>
+          <p class="quiet">Powered by collaboration between human and machine.</p>
         </div>
       </div>
     </header>
@@ -445,7 +444,7 @@
       formModal.classList.remove('is-open');
     }
 
-    openFormBtn.addEventListener('click', openForm);
+    if (openFormBtn) openFormBtn.addEventListener('click', openForm);
     openFormFooter.addEventListener('click', openForm);
     closeFormBtn.addEventListener('click', closeForm);
     formModal.addEventListener('click', (e) => {
