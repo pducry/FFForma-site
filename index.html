@@ -106,13 +106,36 @@
 
     .studio p { margin: 0 0 14px; }
 
-    .studio .quiet,
-    .clients { color: var(--muted); }
+    .studio .quiet { color: var(--muted); }
 
-    .clients { margin: 22px 0 0; }
+    .side {
+      justify-self: end;
+      width: max-content;
+      max-width: 100%;
+      animation: fade 0.9s ease-out 0.7s both;
+    }
+
+    .mail {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mail:hover { opacity: 0.45; }
+
+    .clients {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    .clients li {
+      margin: 0;
+      line-height: 18px;
+    }
 
     .film {
-      margin-top: clamp(300px, 40vh, 480px);
+      margin-top: clamp(72px, 10vh, 140px);
       margin-left: -28px;
       margin-right: -28px;
       background: var(--film);
@@ -254,8 +277,9 @@
     @media (max-width: 800px) {
       .opening { padding: 16px 16px 0; }
       .top { grid-template-columns: 1fr; row-gap: 16px; }
+      .side { justify-self: start; }
       .film {
-        margin-top: 140px;
+        margin-top: 64px;
         margin-left: -16px;
         margin-right: -16px;
       }
@@ -264,7 +288,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .mark a, .lede, .studio { animation: none; }
+      .mark a, .lede, .studio, .side { animation: none; }
     }
   </style>
 </head>
@@ -286,6 +310,28 @@
           <h2 id="studio-title" class="vh">Studio</h2>
           <p class="quiet">Powered by collaboration between human and machine.</p>
         </div>
+      </div>
+      <div class="side">
+        <a class="mail" href="mailto:pducry@gmail.com">pducry@gmail.com</a>
+        <h2 class="vh">Clients</h2>
+        <ul class="clients">
+          <li>Mercado Pago</li>
+          <li>Mercado Livre</li>
+          <li>Google</li>
+          <li>Facebook</li>
+          <li>Nike</li>
+          <li>Isadore</li>
+          <li>Royal Canin</li>
+          <li>KLM</li>
+          <li>Heineken</li>
+          <li>Globosat</li>
+          <li>Adidas</li>
+          <li>Shutterstock</li>
+          <li>Art Directors Club</li>
+          <li>Cisco</li>
+          <li>Descomplica</li>
+          <li>Neom</li>
+        </ul>
       </div>
     </header>
 
