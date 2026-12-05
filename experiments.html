@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiments — FFForma</title>
+  <meta name="description" content="Interface experiments from FFForma.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.0/index.css">
+  <style>
+    :root {
+      --ink: #161616;
+      --muted: rgba(22, 22, 22, 0.48);
+      --line: rgba(22, 22, 22, 0.16);
+      --font: "Geist Sans", "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: -0.012em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #c8ff00; color: #151510; }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { opacity: 0.45; }
+    :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+    .page { padding: 18px 28px 64px; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 72px;
+    }
+
+    .mark img { height: 15px; width: auto; display: block; }
+
+    .nav { display: flex; gap: 1.15rem; }
+
+    .lede { max-width: 280px; margin: 0 0 36px; }
+
+    .list { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+
+    .list a {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .list li:last-child a { border-bottom: 1px solid var(--line); }
+
+    .list span { color: var(--muted); }
+
+    @media (max-width: 800px) {
+      .page { padding: 16px 16px 48px; }
+      .top { margin-bottom: 40px; }
+      .nav { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="index.html" aria-label="FFForma, home">
+        <img src="assets/logo-dark.png" alt="FFForma">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#studio">Studio</a>
+        <a href="experiments.html" aria-current="page">Experiments</a>
+      </nav>
+    </header>
+
+    <p class="lede">Small interface studies. They sit beside the client work, not inside it.</p>
+
+    <ol class="list">
+      <li><a href="FFForma-site2/experiments/liquid-glass/index.html"><span>01</span>Liquid glass</a></li>
+      <li><a href="FFForma-site2/experiments/magnetic-avatar/index.html"><span>02</span>Magnetic avatar</a></li>
+      <li><a href="FFForma-site2/experiments/text-highlight-on-scroll/index.html"><span>03</span>Text highlight on scroll</a></li>
+      <li><a href="FFForma-site2/experiments/thinking-orb/index.html"><span>04</span>Thinking orb</a></li>
+      <li><a href="FFForma-site2/experiments/circular-share-menu/index.html"><span>05</span>Circular share menu</a></li>
+    </ol>
+  </div>
+</body>
+</html>
