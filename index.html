@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FFForma — Design Studio</title>
-  <meta name="description" content="FFForma is a creative side of Pedro Julien. Powered by collaboration between human and machine.">
+  <meta name="description" content="FFForma is a creative side project of Pedro Julien. A boutique for visuals and films, shaped by craft and AI.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.3.0/index.css">
@@ -147,7 +147,8 @@
       overflow: hidden;
     }
 
-    .reel img {
+    .reel img,
+    .reel video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -163,7 +164,9 @@
       padding-left: 28px;
       padding-right: 28px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
       padding-top: 18px;
       padding-bottom: 28px;
       font-size: 12px;
@@ -282,7 +285,7 @@
         margin-left: -16px;
         margin-right: -16px;
       }
-      .colophon { padding-left: 16px; padding-right: 16px; justify-content: flex-end; }
+      .colophon { padding-left: 16px; padding-right: 16px; justify-content: space-between; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -301,7 +304,7 @@
       </h1>
       <div class="column" id="studio">
         <p class="lede">
-          FFForma is a creative side of Pedro Julien. A Creative Director, with more than 20 years of professional experience. Reaching new horizons taking complex briefings in creative solutions, where craft, visual, and creativity lead the work.
+          FFForma is a creative side project of Pedro Julien. A boutique for visuals and films: branding, campaigns, concepts, and pitches, shaped by craft and AI.
         </p>
         <div class="studio">
           <h2 id="studio-title" class="vh">Studio</h2>
@@ -365,11 +368,13 @@
         <img src="media/34.png" alt="Macan Changes on a screen">
         <img src="media/35.png" alt="Spark Brilliance">
         <img src="media/36.png" alt="A dog and a red ball">
+        <video src="media/37.mp4" muted playsinline preload="auto" aria-label="A camera move through the work"></video>
       </div>
     </div>
   </section>
 
   <footer class="colophon">
+    <p>Form Follow Function</p>
     <p class="legal">© 2026 FFForma Studio</p>
   </footer>
 
@@ -411,11 +416,52 @@
       let index = 0;
       let timer = 0;
 
+      let turn = 0;
+
       function show(next) {
         window.clearTimeout(timer);
-        slides.forEach((slide, i) => slide.classList.toggle('is-on', i === next));
+        const pass = ++turn;
+        slides.forEach((slide, i) => {
+          const on = i === next;
+          slide.classList.toggle('is-on', on);
+          if (slide.tagName === 'VIDEO') {
+            if (on) {
+              slide.currentTime = 0;
+              slide.play().catch(() => {});
+            } else {
+              slide.pause();
+            }
+          }
+        });
         index = next;
-        timer = window.setTimeout(() => show((index + 1) % slides.length), HOLD_MS);
+        const current = slides[next];
+        const go = () => {
+          if (pass !== turn) return;
+          show((index + 1) % slides.length);
+        };
+        if (current.tagName === 'VIDEO') {
+          const arm = (ms) => {
+            if (pass !== turn) return;
+            window.clearTimeout(timer);
+            timer = window.setTimeout(go, ms);
+          };
+          arm(5050);
+          const useDuration = () => {
+            if (pass !== turn) return;
+            if (Number.isFinite(current.duration) && current.duration > 0) {
+              arm(Math.ceil(current.duration * 1000));
+            }
+          };
+          if (current.readyState >= 1) useDuration();
+          else current.addEventListener('loadedmetadata', useDuration, { once: true });
+          current.addEventListener('ended', () => {
+            if (pass !== turn) return;
+            window.clearTimeout(timer);
+            go();
+          }, { once: true });
+        } else {
+          timer = window.setTimeout(go, HOLD_MS);
+        }
       }
 
       show(0);
