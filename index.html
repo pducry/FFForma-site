@@ -160,6 +160,21 @@
 
     .reel .is-on { opacity: 1; }
 
+    .stills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px -28px 0;
+    }
+
+    .stills img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #0c4ec8;
+    }
+
     .colophon {
       padding-left: 28px;
       padding-right: 28px;
@@ -285,6 +300,11 @@
         margin-left: -16px;
         margin-right: -16px;
       }
+      .stills {
+        gap: 4px;
+        margin-left: -16px;
+        margin-right: -16px;
+      }
       .colophon { padding-left: 16px; padding-right: 16px; justify-content: space-between; }
     }
 
@@ -373,6 +393,12 @@
         <video src="media/38.mp4" muted playsinline preload="auto" aria-label="AICF Grand Prix 2025 over a reel"></video>
       </div>
     </div>
+
+    <section class="stills" aria-label="Salomon">
+      <img src="media/39.jpg" alt="A blue and purple Salomon trail shoe seen from below">
+      <img src="media/40.jpg" alt="Close-up of a blue Salomon XA Pro upper and tongue">
+      <img src="media/41.jpg" alt="Close-up of a Salomon outsole with a purple midsole">
+    </section>
   </section>
 
   <footer class="colophon">
