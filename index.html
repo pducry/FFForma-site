@@ -170,7 +170,7 @@
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      background: #0c4ec8;
+      background: #f4f4f4;
     }
 
     .stills .still {
@@ -474,6 +474,11 @@
       <img src="media/43.jpg" alt="Oakley logo over a helmeted profile against a blue sky">
       <img src="media/45.jpg" alt="A silhouette standing against a cloudy blue sky">
     </section>
+    <section class="stills" aria-label="Royal Canin" data-case data-name="Royal Canin" data-category="Campanha" data-role="A confirmar" data-description="Três stills em preto e branco da campanha Health is Magnificent. Um gato observa uma bola vermelha, outro gato olha para cima e um cão acompanha uma bola vermelha.">
+      <img src="media/46.jpg" alt="A cat looking down at a red ball beside the line Health is Magnificent">
+      <img src="media/47.jpg" alt="A cat looking upward against a white background">
+      <img src="media/48.jpg" alt="A dog watching a red ball">
+    </section>
   </section>
 
   <aside class="case-card" id="caseCard" hidden aria-hidden="true">
@@ -643,7 +648,7 @@
     const caseCategory = document.getElementById('caseCategory');
     const caseRole = document.getElementById('caseRole');
     const caseDescription = document.getElementById('caseDescription');
-    const caseRows = [...document.querySelectorAll('.stills[data-case]')];
+    const caseRows = [...document.querySelectorAll('.stills[data-case][data-name]')];
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
     function hideCaseCard() {
