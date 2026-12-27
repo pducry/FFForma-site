@@ -423,7 +423,7 @@
     <section class="stills" aria-label="Salomon">
       <img src="media/40.jpg" alt="Close-up of a blue Salomon XA Pro upper and tongue">
       <div class="still">
-        <video src="media/42.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
+        <video src="media/42.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
       </div>
       <img src="media/41.jpg" alt="Close-up of a Salomon outsole with a purple midsole">
     </section>
@@ -493,6 +493,42 @@
       }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
 
       revealTargets.forEach((el) => revealObserver.observe(el));
+    }
+
+    const stillVideo = document.querySelector('.stills video');
+    if (stillVideo) {
+      stillVideo.muted = true;
+      stillVideo.defaultMuted = true;
+      stillVideo.playsInline = true;
+      stillVideo.loop = true;
+      stillVideo.setAttribute('muted', '');
+      stillVideo.setAttribute('playsinline', '');
+      stillVideo.setAttribute('webkit-playsinline', '');
+      stillVideo.setAttribute('autoplay', '');
+
+      const playStill = () => {
+        const playPromise = stillVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      };
+
+      playStill();
+      stillVideo.addEventListener('loadeddata', playStill);
+      stillVideo.addEventListener('canplay', playStill);
+      window.addEventListener('pageshow', playStill);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) playStill();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const stillObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) playStill();
+          });
+        }, { threshold: 0.2 });
+        stillObserver.observe(stillVideo);
+      }
     }
 
     const reel = document.getElementById('reel');
