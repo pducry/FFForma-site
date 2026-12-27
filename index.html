@@ -203,6 +203,48 @@
     html.js .stills .reveal:nth-child(2) { transition-delay: 0.08s; }
     html.js .stills .reveal:nth-child(3) { transition-delay: 0.16s; }
 
+    .case-card {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 12;
+      display: none;
+      width: min(280px, calc(100vw - 24px));
+      padding: 14px 14px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    .case-card.is-on { display: block; }
+
+    .case-card p { margin: 0; }
+
+    .case-card-name {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .case-card-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .case-card-row span:first-child { color: var(--muted); }
+
+    .case-card-desc {
+      margin-top: 10px;
+      color: var(--ink);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .case-card,
+      .case-card.is-on { display: none; }
+    }
+
     .colophon {
       padding-left: 28px;
       padding-right: 28px;
@@ -420,19 +462,26 @@
       </div>
     </div>
 
-    <section class="stills" aria-label="Salomon">
+    <section class="stills" aria-label="Salomon" data-case data-name="Salomon XA Pro" data-category="Campanha de produto" data-role="A confirmar" data-description="Série de close-ups do tênis azul, com o cabedal, um movimento de câmera em volta do modelo e o solado.">
       <img src="media/40.jpg" alt="Close-up of a blue Salomon XA Pro upper and tongue">
       <div class="still">
         <video src="media/42.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
       </div>
       <img src="media/41.jpg" alt="Close-up of a Salomon outsole with a purple midsole">
     </section>
-    <section class="stills" aria-label="Blue stills">
+    <section class="stills" aria-label="Oakley" data-case data-name="Oakley" data-category="Campanha" data-role="A confirmar" data-description="Três stills em azul. No centro, o perfil com capacete e a linha Engineered for the unstoppable. Nas laterais, um retrato olhando para cima e uma silhueta contra o céu.">
       <img src="media/44.jpg" alt="A person looking upward in blue light">
       <img src="media/43.jpg" alt="Oakley logo over a helmeted profile against a blue sky">
       <img src="media/45.jpg" alt="A silhouette standing against a cloudy blue sky">
     </section>
   </section>
+
+  <aside class="case-card" id="caseCard" hidden aria-hidden="true">
+    <p class="case-card-name" id="caseName"></p>
+    <p class="case-card-row"><span>Categoria</span><span id="caseCategory"></span></p>
+    <p class="case-card-row"><span>Role</span><span id="caseRole"></span></p>
+    <p class="case-card-desc" id="caseDescription"></p>
+  </aside>
 
   <footer class="colophon">
     <p>Form Follow Function</p>
@@ -587,6 +636,91 @@
       }
 
       show(0);
+    }
+
+    const caseCard = document.getElementById('caseCard');
+    const caseName = document.getElementById('caseName');
+    const caseCategory = document.getElementById('caseCategory');
+    const caseRole = document.getElementById('caseRole');
+    const caseDescription = document.getElementById('caseDescription');
+    const caseRows = [...document.querySelectorAll('.stills[data-case]')];
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    function hideCaseCard() {
+      if (!caseCard) return;
+      caseCard.classList.remove('is-on');
+      caseCard.hidden = true;
+      caseCard.setAttribute('aria-hidden', 'true');
+    }
+
+    function placeCaseCard(x, y) {
+      const gap = 16;
+      const width = caseCard.offsetWidth;
+      const height = caseCard.offsetHeight;
+      let left = x + gap;
+      let top = y + gap;
+      if (left + width > window.innerWidth - 12) left = x - width - gap;
+      if (top + height > window.innerHeight - 12) top = y - height - gap;
+      left = Math.max(12, left);
+      top = Math.max(12, top);
+      caseCard.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
+    }
+
+    function showCaseCard(row, x, y) {
+      caseName.textContent = row.dataset.name || '';
+      caseCategory.textContent = row.dataset.category || '';
+      caseRole.textContent = row.dataset.role || '';
+      caseDescription.textContent = row.dataset.description || '';
+      caseCard.hidden = false;
+      caseCard.classList.add('is-on');
+      caseCard.setAttribute('aria-hidden', 'false');
+      placeCaseCard(x, y);
+    }
+
+    if (caseCard && caseRows.length && canHover.matches) {
+      let activeRow = null;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      caseRows.forEach((row) => {
+        row.addEventListener('pointerenter', (event) => {
+          if (event.pointerType && event.pointerType !== 'mouse') return;
+          activeRow = row;
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          showCaseCard(row, pointerX, pointerY);
+        });
+        row.addEventListener('pointermove', (event) => {
+          if (event.pointerType && event.pointerType !== 'mouse') return;
+          activeRow = row;
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          if (!caseCard.classList.contains('is-on')) showCaseCard(row, pointerX, pointerY);
+          else placeCaseCard(pointerX, pointerY);
+        });
+        row.addEventListener('pointerleave', () => {
+          activeRow = null;
+          hideCaseCard();
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        if (!activeRow) return;
+        const under = document.elementFromPoint(pointerX, pointerY);
+        if (!under || !activeRow.contains(under)) {
+          activeRow = null;
+          hideCaseCard();
+          return;
+        }
+        placeCaseCard(pointerX, pointerY);
+      }, { passive: true });
+
+      canHover.addEventListener('change', () => {
+        if (!canHover.matches) {
+          activeRow = null;
+          hideCaseCard();
+        }
+      });
     }
 
     const formModal = document.getElementById('formModal');
