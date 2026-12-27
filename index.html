@@ -158,7 +158,7 @@
 
     .stills {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin: 8px -28px 0;
     }
@@ -173,7 +173,19 @@
       background: #0c4ec8;
     }
 
-    .stills video {
+    .stills .still {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #0c4ec8;
+    }
+
+    .stills .still video {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      max-width: none;
       pointer-events: none;
     }
 
@@ -190,7 +202,6 @@
 
     html.js .stills .reveal:nth-child(2) { transition-delay: 0.08s; }
     html.js .stills .reveal:nth-child(3) { transition-delay: 0.16s; }
-    html.js .stills .reveal:nth-child(4) { transition-delay: 0.24s; }
 
     .colophon {
       padding-left: 28px;
@@ -412,10 +423,11 @@
     </div>
 
     <section class="stills" aria-label="Salomon">
-      <img src="media/39.jpg" alt="A blue and purple Salomon trail shoe seen from below">
       <img src="media/40.jpg" alt="Close-up of a blue Salomon XA Pro upper and tongue">
+      <div class="still">
+        <video src="media/42.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
+      </div>
       <img src="media/41.jpg" alt="Close-up of a Salomon outsole with a purple midsole">
-      <video src="media/42.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
     </section>
   </section>
 
@@ -460,7 +472,7 @@
     const revealTargets = [
       document.querySelector('.mark img'),
       document.querySelector('.film'),
-      ...document.querySelectorAll('.stills img, .stills video'),
+      ...document.querySelectorAll('.stills img, .stills .still'),
     ].filter(Boolean);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
