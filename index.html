@@ -170,7 +170,7 @@
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      background: #0c4ec8;
+      background: #f4f4f4;
     }
 
     .stills .still {
@@ -202,6 +202,68 @@
 
     html.js .stills .reveal:nth-child(2) { transition-delay: 0.08s; }
     html.js .stills .reveal:nth-child(3) { transition-delay: 0.16s; }
+
+    .case-card {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 12;
+      display: none;
+      width: min(248px, calc(100vw - 24px));
+      padding: 12px 12px 11px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(22, 22, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      backdrop-filter: blur(18px) saturate(1.35);
+      pointer-events: none;
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .case-card.is-on { display: block; }
+
+    .case-card p { margin: 0; }
+
+    .case-card-name {
+      font-size: 12px;
+      line-height: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .case-card-meta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .case-card-meta span {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      color: var(--muted);
+    }
+
+    .case-card-meta b {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .case-card-desc {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(22, 22, 22, 0.1);
+      color: rgba(22, 22, 22, 0.78);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .case-card,
+      .case-card.is-on { display: none; }
+    }
 
     .colophon {
       padding-left: 28px;
@@ -420,19 +482,43 @@
       </div>
     </div>
 
-    <section class="stills" aria-label="Salomon">
+    <section class="stills" aria-label="Salomon" data-case data-name="Salomon XA Pro" data-category="Campanha de produto" data-role="A confirmar" data-description="Série de close-ups do tênis azul, com o cabedal, um movimento de câmera em volta do modelo e o solado.">
       <img src="media/40.jpg" alt="Close-up of a blue Salomon XA Pro upper and tongue">
       <div class="still">
         <video src="media/42.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
       </div>
       <img src="media/41.jpg" alt="Close-up of a Salomon outsole with a purple midsole">
     </section>
-    <section class="stills" aria-label="Blue stills">
+    <section class="stills" aria-label="Oakley" data-case data-name="Oakley" data-category="Campanha" data-role="A confirmar" data-description="Três stills em azul. No centro, o perfil com capacete e a linha Engineered for the unstoppable. Nas laterais, um retrato olhando para cima e uma silhueta contra o céu.">
       <img src="media/44.jpg" alt="A person looking upward in blue light">
       <img src="media/43.jpg" alt="Oakley logo over a helmeted profile against a blue sky">
       <img src="media/45.jpg" alt="A silhouette standing against a cloudy blue sky">
     </section>
+    <section class="stills" aria-label="Royal Canin" data-case data-name="Royal Canin" data-category="Campanha" data-role="A confirmar" data-description="Três stills em preto e branco da campanha Health is Magnificent. Um gato observa uma bola vermelha, outro gato olha para cima e um cão acompanha uma bola vermelha.">
+      <img src="media/46.jpg" alt="A cat looking down at a red ball beside the line Health is Magnificent">
+      <img src="media/47.jpg" alt="A cat looking upward against a white background">
+      <img src="media/48.jpg" alt="A dog watching a red ball">
+    </section>
+    <section class="stills" aria-label="Loomi" data-case data-name="Loomi" data-category="Identidade" data-role="A confirmar" data-description="Três stills do Loomi, da Opera. No centro, o logo. Nas laterais, formas abstratas em azul, verde e ocre.">
+      <img src="media/49.jpg" alt="An abstract geometric form wrapped in blue, green, and ochre">
+      <img src="media/50.png" alt="Loomi by Opera logo">
+      <img src="media/51.jpg" alt="An abstract form with a glowing blue ring">
+    </section>
+    <section class="stills" aria-label="AICF" data-case data-name="AICF" data-category="Festival" data-role="A confirmar" data-description="Três stills do AI Creative Festival, da Human. No centro, o troféu AICF. Nas laterais, o cartaz de Seaside Hills e o espaço do festival.">
+      <img src="media/52.jpg" alt="AICF Seaside Hills festival layout">
+      <img src="media/54.jpg" alt="Close-up of an AICF trophy engraved AI Creative Festival by Human">
+      <img src="media/53.jpg" alt="AICF festival space with the AI Creative Festival logo">
+    </section>
   </section>
+
+  <aside class="case-card" id="caseCard" hidden aria-hidden="true">
+    <p class="case-card-name" id="caseName"></p>
+    <p class="case-card-meta">
+      <span>Categoria<b id="caseCategory"></b></span>
+      <span>Role<b id="caseRole"></b></span>
+    </p>
+    <p class="case-card-desc" id="caseDescription"></p>
+  </aside>
 
   <footer class="colophon">
     <p>Form Follow Function</p>
@@ -587,6 +673,91 @@
       }
 
       show(0);
+    }
+
+    const caseCard = document.getElementById('caseCard');
+    const caseName = document.getElementById('caseName');
+    const caseCategory = document.getElementById('caseCategory');
+    const caseRole = document.getElementById('caseRole');
+    const caseDescription = document.getElementById('caseDescription');
+    const caseRows = [...document.querySelectorAll('.stills[data-case][data-name]')];
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    function hideCaseCard() {
+      if (!caseCard) return;
+      caseCard.classList.remove('is-on');
+      caseCard.hidden = true;
+      caseCard.setAttribute('aria-hidden', 'true');
+    }
+
+    function placeCaseCard(x, y) {
+      const gap = 16;
+      const width = caseCard.offsetWidth;
+      const height = caseCard.offsetHeight;
+      let left = x + gap;
+      let top = y + gap;
+      if (left + width > window.innerWidth - 12) left = x - width - gap;
+      if (top + height > window.innerHeight - 12) top = y - height - gap;
+      left = Math.max(12, left);
+      top = Math.max(12, top);
+      caseCard.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
+    }
+
+    function showCaseCard(row, x, y) {
+      caseName.textContent = row.dataset.name || '';
+      caseCategory.textContent = row.dataset.category || '';
+      caseRole.textContent = row.dataset.role || '';
+      caseDescription.textContent = row.dataset.description || '';
+      caseCard.hidden = false;
+      caseCard.classList.add('is-on');
+      caseCard.setAttribute('aria-hidden', 'false');
+      placeCaseCard(x, y);
+    }
+
+    if (caseCard && caseRows.length && canHover.matches) {
+      let activeRow = null;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      caseRows.forEach((row) => {
+        row.addEventListener('pointerenter', (event) => {
+          if (event.pointerType && event.pointerType !== 'mouse') return;
+          activeRow = row;
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          showCaseCard(row, pointerX, pointerY);
+        });
+        row.addEventListener('pointermove', (event) => {
+          if (event.pointerType && event.pointerType !== 'mouse') return;
+          activeRow = row;
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          if (!caseCard.classList.contains('is-on')) showCaseCard(row, pointerX, pointerY);
+          else placeCaseCard(pointerX, pointerY);
+        });
+        row.addEventListener('pointerleave', () => {
+          activeRow = null;
+          hideCaseCard();
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        if (!activeRow) return;
+        const under = document.elementFromPoint(pointerX, pointerY);
+        if (!under || !activeRow.contains(under)) {
+          activeRow = null;
+          hideCaseCard();
+          return;
+        }
+        placeCaseCard(pointerX, pointerY);
+      }, { passive: true });
+
+      canHover.addEventListener('change', () => {
+        if (!canHover.matches) {
+          activeRow = null;
+          hideCaseCard();
+        }
+      });
     }
 
     const formModal = document.getElementById('formModal');
