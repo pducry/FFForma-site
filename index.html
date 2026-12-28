@@ -180,6 +180,10 @@
       background: #0c4ec8;
     }
 
+    .stills .still-dark {
+      background: #07110e;
+    }
+
     .stills .still video {
       position: absolute;
       inset: -1px;
@@ -440,7 +444,9 @@
     <section class="stills" aria-label="Magista">
       <img src="media/55.jpg" alt="Spark Brilliance across a wall of screens">
       <img src="media/56.jpg" alt="A pair of neon Magista cleats">
-      <img src="media/57.png" alt="Magista wordmark, Play fast. Think faster.">
+      <div class="still still-dark">
+        <video src="media/58.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture aria-label="Magista cleats with a glowing brain of light"></video>
+      </div>
     </section>
   </section>
 
@@ -505,8 +511,8 @@
       revealTargets.forEach((el) => revealObserver.observe(el));
     }
 
-    const stillVideo = document.querySelector('.stills video');
-    if (stillVideo) {
+    const stillVideos = [...document.querySelectorAll('.stills video')];
+    stillVideos.forEach((stillVideo) => {
       stillVideo.muted = true;
       stillVideo.defaultMuted = true;
       stillVideo.playsInline = true;
@@ -539,7 +545,7 @@
         }, { threshold: 0.2 });
         stillObserver.observe(stillVideo);
       }
-    }
+    });
 
     const reel = document.getElementById('reel');
     const slides = reel ? [...reel.children] : [];
