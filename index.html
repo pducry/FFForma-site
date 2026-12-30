@@ -193,6 +193,14 @@
       pointer-events: none;
     }
 
+    .stills .still .video-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
     html.js .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -414,15 +422,15 @@
         <img src="media/34.png" alt="Macan Changes on a screen">
         <img src="media/35.png" alt="Spark Brilliance">
         <img src="media/36.png" alt="A dog and a red ball">
-        <video src="media/37.mp4" muted playsinline preload="auto" aria-label="A camera move through the work"></video>
-        <video src="media/38.mp4" muted playsinline preload="auto" aria-label="AICF Grand Prix 2025 over a reel"></video>
+        <video src="media/37.mp4" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture data-fallback="media/37-fallback.webp" data-duration="2.75" aria-label="A camera move through the work"></video>
+        <video src="media/38.mp4" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture data-fallback="media/38-fallback.webp" data-duration="3.5" aria-label="AICF Grand Prix 2025 over a reel"></video>
       </div>
     </div>
 
     <section class="stills" aria-label="Salomon">
       <img src="media/40.jpg" alt="Close-up of a blue Salomon XA Pro upper and tongue">
       <div class="still">
-        <video src="media/42.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture aria-label="A camera move around the blue Salomon shoe"></video>
+        <video src="media/42.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture data-fallback="media/42-fallback.webp" aria-label="A camera move around the blue Salomon shoe"></video>
       </div>
       <img src="media/41.jpg" alt="Close-up of a Salomon outsole with a purple midsole">
     </section>
@@ -440,7 +448,7 @@
       <img src="media/55.jpg" alt="Spark Brilliance across a wall of screens">
       <img src="media/56.jpg" alt="A pair of neon Magista cleats">
       <div class="still still-dark">
-        <video src="media/60.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture aria-label="Magista cleats rising into a glowing brain"></video>
+        <video src="media/60.mp4" muted loop playsinline webkit-playsinline autoplay preload="auto" disablepictureinpicture data-fallback="media/60-fallback.webp" aria-label="Magista cleats rising into a glowing brain"></video>
       </div>
     </section>
   </section>
@@ -506,99 +514,277 @@
       revealTargets.forEach((el) => revealObserver.observe(el));
     }
 
-    const stillVideos = [...document.querySelectorAll('.stills video')];
-    stillVideos.forEach((stillVideo) => {
-      stillVideo.muted = true;
-      stillVideo.defaultMuted = true;
-      stillVideo.playsInline = true;
-      stillVideo.loop = true;
-      stillVideo.setAttribute('muted', '');
-      stillVideo.setAttribute('playsinline', '');
-      stillVideo.setAttribute('webkit-playsinline', '');
-      stillVideo.setAttribute('autoplay', '');
+    // Browsers only autoplay muted, inline video. When they still refuse
+    // (iOS Low Power Mode, strict autoplay settings), an animated image
+    // stands in and the real video is retried on the next user gesture.
+    const players = [...document.querySelectorAll('video')].map((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
 
-      const playStill = () => {
-        const playPromise = stillVideo.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
+      const player = { video, active: false, blocked: false, fallback: null, blob: null, url: '' };
+
+      player.loadFallback = () => {
+        if (!player.blob) {
+          player.blob = fetch(video.dataset.fallback)
+            .then((res) => {
+              if (!res.ok) throw new Error(res.status);
+              return res.blob();
+            })
+            .catch((err) => {
+              player.blob = null;
+              throw err;
+            });
         }
+        return player.blob;
       };
 
-      playStill();
-      stillVideo.addEventListener('loadeddata', playStill);
-      stillVideo.addEventListener('canplay', playStill);
-      window.addEventListener('pageshow', playStill);
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) playStill();
-      });
+      player.hideFallback = () => {
+        if (player.fallback) player.fallback.remove();
+        if (player.url) URL.revokeObjectURL(player.url);
+        player.fallback = null;
+        player.url = '';
+      };
 
-      if ('IntersectionObserver' in window) {
-        const stillObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) playStill();
-          });
-        }, { threshold: 0.2 });
-        stillObserver.observe(stillVideo);
+      player.showFallback = () => player.loadFallback().then((blob) => {
+        if (!player.active || !player.blocked) return false;
+        if (player.fallback) return true;
+        const img = new Image();
+        img.className = 'video-fallback';
+        img.alt = video.getAttribute('aria-label') || '';
+        player.url = URL.createObjectURL(blob);
+        img.src = player.url;
+        player.fallback = img;
+        video.after(img);
+        return img.decode ? img.decode().catch(() => {}).then(() => true) : true;
+      }).catch(() => false);
+
+      player.play = () => {
+        if (!player.active) return Promise.resolve(false);
+        video.muted = true;
+        let attempt;
+        try {
+          attempt = Promise.resolve(video.play());
+        } catch (err) {
+          attempt = Promise.reject(err);
+        }
+        return attempt.then(() => {
+          if (!player.active) {
+            video.pause();
+            return false;
+          }
+          player.blocked = false;
+          player.hideFallback();
+          return true;
+        }, (err) => {
+          if (err && (err.name === 'NotAllowedError' || err.name === 'NotSupportedError')) {
+            player.blocked = true;
+          }
+          return false;
+        });
+      };
+
+      player.stop = () => {
+        player.active = false;
+        player.hideFallback();
+        video.pause();
+      };
+
+      return player;
+    });
+
+    const inView = (el) => {
+      const box = el.getBoundingClientRect();
+      return box.bottom > 0 && box.top < window.innerHeight;
+    };
+
+    const stillPlayers = players.filter((p) => p.video.closest('.stills'));
+    const resumeStill = (player, force) => {
+      const { video } = player;
+      if (!video.paused && !player.blocked) return;
+      if (player.blocked && !force) {
+        if (inView(video)) player.showFallback();
+        return;
       }
+      player.play().then((ok) => {
+        if (!ok && player.blocked && inView(video)) player.showFallback();
+      });
+    };
+
+    stillPlayers.forEach((player) => {
+      const { video } = player;
+      player.active = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.setAttribute('autoplay', '');
+      ['loadeddata', 'canplay'].forEach((type) => {
+        video.addEventListener(type, () => resumeStill(player));
+      });
+      video.addEventListener('playing', () => {
+        player.blocked = false;
+        player.hideFallback();
+      });
+      resumeStill(player);
     });
 
     const reel = document.getElementById('reel');
     const slides = reel ? [...reel.children] : [];
+    const reelPlayers = new Map(players.filter((p) => slides.includes(p.video)).map((p) => [p.video, p]));
     const HOLD_MS = 400;
+    const LOAD_WAIT_MS = 5000;
+    const END_SLACK_MS = 1500;
+    let resumeReel = () => {};
+
     if (slides.length > 1) {
       let index = 0;
       let timer = 0;
-
       let turn = 0;
 
       function show(next) {
         window.clearTimeout(timer);
         const pass = ++turn;
+        const current = slides[next];
         slides.forEach((slide, i) => {
-          const on = i === next;
-          slide.classList.toggle('is-on', on);
-          if (slide.tagName === 'VIDEO') {
-            if (on) {
-              slide.currentTime = 0;
-              slide.play().catch(() => {});
-            } else {
-              slide.pause();
-            }
-          }
+          slide.classList.toggle('is-on', i === next);
+          const other = reelPlayers.get(slide);
+          if (other && i !== next) other.stop();
         });
         index = next;
-        const current = slides[next];
+        resumeReel = () => {};
         const go = () => {
           if (pass !== turn) return;
           show((index + 1) % slides.length);
         };
-        if (current.tagName === 'VIDEO') {
-          const arm = (ms) => {
-            if (pass !== turn) return;
-            window.clearTimeout(timer);
-            timer = window.setTimeout(go, ms);
-          };
-          arm(5050);
-          const useDuration = () => {
-            if (pass !== turn) return;
-            if (Number.isFinite(current.duration) && current.duration > 0) {
-              arm(Math.ceil(current.duration * 1000));
-            }
-          };
-          if (current.readyState >= 1) useDuration();
-          else current.addEventListener('loadedmetadata', useDuration, { once: true });
-          current.addEventListener('ended', () => {
-            if (pass !== turn) return;
-            window.clearTimeout(timer);
-            go();
-          }, { once: true });
-        } else {
+        const player = reelPlayers.get(current);
+        if (!player) {
           timer = window.setTimeout(go, HOLD_MS);
+          return;
         }
+
+        const arm = (ms) => {
+          if (pass !== turn) return;
+          window.clearTimeout(timer);
+          timer = window.setTimeout(go, ms);
+        };
+        const length = () => {
+          const seconds = Number.isFinite(current.duration) && current.duration > 0
+            ? current.duration
+            : Number(current.dataset.duration) || 5;
+          return Math.ceil(seconds * 1000);
+        };
+        const remaining = () => Math.max(0, length() - current.currentTime * 1000);
+
+        let started = false;
+        let usingFallback = false;
+        player.active = true;
+        player.onPlaying = () => {
+          if (pass !== turn) return;
+          started = true;
+          usingFallback = false;
+          player.blocked = false;
+          player.hideFallback();
+          arm(remaining() + END_SLACK_MS);
+        };
+        player.onEnded = go;
+        player.onTick = () => {
+          if (!started) player.onPlaying();
+        };
+
+        const start = () => {
+          if (pass !== turn) return;
+          player.play().then((ok) => {
+            if (pass !== turn || ok || !player.blocked || usingFallback) return;
+            usingFallback = true;
+            player.showFallback().then((shown) => {
+              if (pass !== turn || !usingFallback) return;
+              if (shown && player.fallback) {
+                player.fallback.classList.add('is-on');
+                arm(length());
+              } else {
+                arm(HOLD_MS);
+              }
+            });
+          });
+        };
+
+        resumeReel = () => {
+          if (current.paused && !current.ended && !usingFallback) start();
+        };
+
+        if (current.readyState >= 1) current.currentTime = 0;
+        arm(inView(reel) ? LOAD_WAIT_MS : length());
+        start();
       }
+
+      reelPlayers.forEach((player) => {
+        player.video.addEventListener('playing', () => player.onPlaying && player.onPlaying());
+        player.video.addEventListener('ended', () => player.onEnded && player.onEnded());
+        player.video.addEventListener('timeupdate', () => {
+          if (player.active && !player.video.paused && player.video.currentTime > 0 && player.onTick) player.onTick();
+        });
+      });
+
+      // Find out early whether this browser allows autoplay, so a blocked
+      // reel has its stand-in ready before the first video comes up.
+      reelPlayers.forEach((player) => {
+        if (player.active) return;
+        let probe;
+        try {
+          probe = Promise.resolve(player.video.play());
+        } catch (err) {
+          probe = Promise.reject(err);
+        }
+        probe.then(() => {
+          if (!player.active) {
+            player.video.pause();
+            player.video.currentTime = 0;
+          }
+        }, (err) => {
+          if (err && err.name === 'NotAllowedError') {
+            player.blocked = true;
+            player.loadFallback().catch(() => {});
+          }
+        });
+      });
 
       show(0);
     }
+
+    const resumeAll = (force) => {
+      if (document.hidden) return;
+      stillPlayers.forEach((player) => {
+        if (inView(player.video)) resumeStill(player, force === true);
+      });
+      resumeReel();
+    };
+
+    // A gesture can unlock videos the browser refused to start on its own.
+    const unlock = () => {
+      resumeAll(true);
+      reelPlayers.forEach((player) => {
+        if (!player.blocked || player.active) return;
+        Promise.resolve(player.video.play()).then(() => {
+          player.blocked = false;
+          if (!player.active) {
+            player.video.pause();
+            player.video.currentTime = 0;
+          }
+        }, () => {});
+      });
+    };
+
+    ['touchend', 'pointerup', 'click', 'keydown'].forEach((type) => {
+      document.addEventListener(type, unlock, { capture: true, passive: true });
+    });
+    window.addEventListener('scroll', resumeAll, { passive: true });
+    ['pageshow', 'focus'].forEach((type) => {
+      window.addEventListener(type, () => resumeAll(true));
+    });
+    document.addEventListener('visibilitychange', () => resumeAll(true));
+    window.setInterval(resumeAll, 1000);
 
     const formModal = document.getElementById('formModal');
     const openFormBtn = document.getElementById('openFormBtn');
